@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,8 +88,8 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>RichTextEditor Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
-                <p class="subtitle">Import WaRichTextEditorDirective from angular-awesome and load the Web Awesome Pro 3.15 editor in your application. The wrapper supports formControl, formControlName, ngModel, and direct [(value)] binding.</p>
+                <h1>RichTextEditor Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
+                <p class="subtitle">Import WaRichTextEditorDirective from angular-awesome and load the Web Awesome Pro 3.16 editor in your application. The wrapper supports formControl, formControlName, ngModel, and direct [(value)] binding.</p>
             </header>
 
             <main>
@@ -96,7 +97,7 @@
 
       <section>
         <h2>Overview</h2>
-        <p>Import `WaRichTextEditorDirective` from `angular-awesome` and load the Web Awesome Pro 3.15 editor in your application. The wrapper supports `formControl`, `formControlName`, `ngModel`, and direct `[(value)]` binding.</p>
+        <p>Import WaRichTextEditorDirective from angular-awesome and load the Web Awesome Pro 3.16 editor in your application. The wrapper supports formControl, formControlName, ngModel, and direct [(value)] binding.</p>
       </section>
 
       <section>
@@ -178,8 +179,9 @@ export class ReleaseNotesComponent {
 <td>Custom image and embed resolution and typeahead sources.</td>
 </tr>
 </tbody></table>
-<p>The directive emits <code>valueChange</code>, <code>waInput</code>, <code>waChange</code>, <code>waFocus</code>, <code>waBlur</code>, <code>selectionChange</code>, <code>waInvalid</code> / <code>wa-invalid</code>, and <code>waSuggestionsError</code> / <code>wa-suggestions-error</code>. You can also listen to the native <code>input</code>, <code>change</code>, <code>focus</code>, <code>blur</code>, and <code>selectionchange</code> events.</p>
+<p>The directive emits <code>valueChange</code>, <code>waInput</code>, <code>waChange</code>, <code>waFocus</code>, <code>waBlur</code>, <code>selectionChange</code>, <code>waSelect</code>, <code>waInvalid</code> / <code>wa-invalid</code>, and <code>waSuggestionsError</code> / <code>wa-suggestions-error</code>. You can also listen to the native <code>input</code>, <code>change</code>, <code>focus</code>, <code>blur</code>, and <code>selectionchange</code> events.</p>
 <p>Use the <code>label</code>, <code>hint</code>, and <code>actions</code> slots for custom label, hint, and toolbar content. The default slot provides initial content when no reset value is specified.</p>
+<p>After the Pro module registers, await <code>editor.nativeElement.updateComplete</code> before running commands. Sanitize untrusted HTML before displaying it elsewhere.</p>
 <p>Use <code>runCommand()</code>, <code>isActive()</code>, <code>insertHtml()</code>, <code>insertText()</code>, <code>deleteSelection()</code>, <code>selectAll()</code>, <code>undo()</code>, <code>redo()</code>, <code>getSelection()</code>, <code>focus()</code>, and <code>blur()</code> for custom toolbar interactions. The directive exposes <code>textValue</code>, <code>selectedText</code>, <code>canUndo</code>, <code>canRedo</code>, <code>dirty</code>, and the native ProseMirror <code>view</code>. Advanced consumers can use the actual ProseMirror type with the Web Awesome Pro package.</p>
 <p>Use <code>minLength</code> and <code>maxLength</code> with Angular forms so the editor can count visible text. Angular’s lowercase <code>minlength</code> and <code>maxlength</code> validators count the serialized value, including markup.</p>
 <p>Use the native component class for static validators. Use the directive&#39;s <code>setCustomValidity()</code>, <code>resetValidity()</code>, or <code>formStateRestoreCallback()</code> to delegate to the live element.</p>

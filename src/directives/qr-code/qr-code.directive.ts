@@ -31,6 +31,9 @@ export class WaQrCodeDirective implements OnInit, OnChanges, ControlValueAccesso
   @Input() value?: string;
   @Input() label?: string;
   @Input() size?: number | string;
+  @Input() image?: string | null;
+  @Input() imageBackground?: string | null;
+  @Input() imageCoverage?: number | null;
   @Input() fill?: string;
   @Input() background?: string;
   @Input() radius?: number | string;
@@ -93,6 +96,9 @@ export class WaQrCodeDirective implements OnInit, OnChanges, ControlValueAccesso
     this.setAttr('value', this.value);
     this.setAttr('label', this.label);
     this.setNumericAttr('size', this.size);
+    this.setAttr('image', this.image);
+    this.setAttr('image-background', this.imageBackground);
+    this.setNumericAttr('image-coverage', this.imageCoverage);
     this.setAttr('fill', this.fill);
     this.setAttr('background', this.background);
     this.setNumericAttr('radius', this.radius);

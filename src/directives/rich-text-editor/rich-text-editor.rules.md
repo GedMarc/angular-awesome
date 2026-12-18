@@ -4,7 +4,7 @@ Edit formatted content and bind HTML or Markdown to an Angular form.
 
 ## Overview
 
-Import `WaRichTextEditorDirective` from `angular-awesome` and load the Web Awesome Pro 3.15 editor in your application. The wrapper supports `formControl`, `formControlName`, `ngModel`, and direct `[(value)]` binding.
+Import `WaRichTextEditorDirective` from `angular-awesome` and load the Web Awesome Pro 3.16 editor in your application. The wrapper supports `formControl`, `formControlName`, `ngModel`, and direct `[(value)]` binding.
 
 ## API Reference
 
@@ -20,9 +20,11 @@ Import `WaRichTextEditorDirective` from `angular-awesome` and load the Web Aweso
 | `autocapitalize`, `autocorrect`, `enterkeyhint`, `spellcheck`, `inputmode` | Browser text entry options. |
 | `imageProvider`, `embedProvider`, `suggestions` | Custom image and embed resolution and typeahead sources. |
 
-The directive emits `valueChange`, `waInput`, `waChange`, `waFocus`, `waBlur`, `selectionChange`, `waInvalid` / `wa-invalid`, and `waSuggestionsError` / `wa-suggestions-error`. You can also listen to the native `input`, `change`, `focus`, `blur`, and `selectionchange` events.
+The directive emits `valueChange`, `waInput`, `waChange`, `waFocus`, `waBlur`, `selectionChange`, `waSelect`, `waInvalid` / `wa-invalid`, and `waSuggestionsError` / `wa-suggestions-error`. You can also listen to the native `input`, `change`, `focus`, `blur`, and `selectionchange` events.
 
 Use the `label`, `hint`, and `actions` slots for custom label, hint, and toolbar content. The default slot provides initial content when no reset value is specified.
+
+After the Pro module registers, await `editor.nativeElement.updateComplete` before running commands. Sanitize untrusted HTML before displaying it elsewhere.
 
 Use `runCommand()`, `isActive()`, `insertHtml()`, `insertText()`, `deleteSelection()`, `selectAll()`, `undo()`, `redo()`, `getSelection()`, `focus()`, and `blur()` for custom toolbar interactions. The directive exposes `textValue`, `selectedText`, `canUndo`, `canRedo`, `dirty`, and the native ProseMirror `view`. Advanced consumers can use the actual ProseMirror type with the Web Awesome Pro package.
 

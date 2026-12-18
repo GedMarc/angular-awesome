@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>FormatNumber Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>FormatNumber Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-format-number> provides format number functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the formatNumber directive from the angular-awesome package:</p>
         <pre>// Import the formatNumber directive
-import { WaFormatNumberDirective } from 'angular-awesome/format-number';</pre>
+import { WaFormatNumberDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -253,7 +254,7 @@ export class FormatNumberExampleComponent {
       name=&quot;amount&quot;
       step=&quot;0.01&quot;&gt;
   &lt;/div&gt;
-  
+
   &lt;div class=&quot;form-group&quot;&gt;
     &lt;label&gt;Formatted Amount:&lt;/label&gt;
     &lt;wa-format-number 
@@ -318,7 +319,7 @@ export class FormatNumberExampleComponent {
     { name: &#39;Product B&#39;, price: 29.99, quantity: 1 },
     { name: &#39;Product C&#39;, price: 9.99, quantity: 3 }
   ];
-  
+
   calculateTotal(): number {
     return this.products.reduce((sum, product) =&gt; sum + (product.price * product.quantity), 0);
   }
@@ -332,19 +333,19 @@ export class FormatNumberExampleComponent {
     min=&quot;0&quot; 
     max=&quot;1000&quot; 
     step=&quot;10&quot;&gt;
-  
+
   &lt;p&gt;
     Raw value: {{ value }}
   &lt;/p&gt;
-  
+
   &lt;p&gt;
     Decimal: &lt;wa-format-number [value]=&quot;value&quot;&gt;&lt;/wa-format-number&gt;
   &lt;/p&gt;
-  
+
   &lt;p&gt;
     Currency: &lt;wa-format-number [value]=&quot;value&quot; type=&quot;currency&quot; currency=&quot;USD&quot;&gt;&lt;/wa-format-number&gt;
   &lt;/p&gt;
-  
+
   &lt;p&gt;
     Percentage: &lt;wa-format-number [value]=&quot;value / 1000&quot; type=&quot;percent&quot;&gt;&lt;/wa-format-number&gt;
   &lt;/p&gt;
@@ -417,14 +418,14 @@ export class FormatNumberExampleComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

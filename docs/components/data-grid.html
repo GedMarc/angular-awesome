@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,23 +88,23 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>DataGrid Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>DataGrid Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle">Data grids display tabular data with sorting, selection, pagination, and virtualization for large datasets. They support client-side and server-side data, tree/grouped rows, column pinning/reordering/resizing, filtering, and CSV export.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
-        <p></p>
+        <p>Data grids display tabular data with sorting, selection, pagination, and virtualization for large datasets. They support client-side and server-side data, tree/grouped rows, column pinning/reordering/resizing, filtering, and CSV export.</p>
       </section>
 
       <section>
         <h2>Import</h2>
         <p>Import the dataGrid directive from the angular-awesome package:</p>
         <pre>// Import the dataGrid directive
-import { WaDataGridDirective } from 'angular-awesome/data-grid';</pre>
+import { WaDataGridDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -203,14 +204,36 @@ onSortChange(event: CustomEvent) {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+        <p>Numerous CSS custom properties are available as inputs, including <code>accentColor</code> (<code>--accent-color</code>), <code>backgroundColor</code>, <code>textColor</code>, <code>borderColor</code>, <code>borderWidth</code>, <code>borderRadius</code>, <code>maxHeight</code>, <code>rowHeight</code>, <code>headerRowHeight</code>, <code>cellPadding</code>, <code>headerBackground</code>, <code>headerTextColor</code>, <code>rowHoverBackground</code>, <code>stripeBackground</code>, <code>selectedBackground</code>, <code>focusRing</code>, <code>transitionDuration</code>, and <code>indentSize</code>.</p>
+<p>The component exposes a large CSS-part surface (<code>data-grid</code>, <code>toolbar</code>, <code>table</code>, <code>header</code>, <code>header-cell</code>, <code>row</code>, <code>cell</code>, <code>footer</code>, <code>pager</code>, etc.).</p>
+<h3>Examples</h3>
+<pre><code class="language-html">&lt;wa-data-grid
+  [data]=&quot;rows&quot;
+  [columns]=&quot;columns&quot;
+  rowKey=&quot;id&quot;
+  selectable=&quot;multiple&quot;
+  paginate
+  [pageSize]=&quot;20&quot;
+  withSearch
+  striped
+&gt;&lt;/wa-data-grid&gt;
+</code></pre>
+<h3>Notes</h3>
+<ul>
+<li>Set <code>rowKey</code> whenever <code>selectable</code> is used so selection has a stable id.</li>
+<li>Objects, arrays, and functions must be bound (<code>[data]</code>, <code>[columns]</code>, <code>[dataSource]</code>); they are assigned as DOM properties, not attributes.</li>
+<li>Setting <code>dataSource</code> implies server mode; <code>client-side</code> sorting/filtering/pagination are then disabled.</li>
+</ul>
+<hr>
+<p>See related components like <a href="../pagination/pagination.rules.md">Pagination</a>, which the grid embeds in its footer.</p>
+
       </section>
-    
+
             </main>
 
             <footer>

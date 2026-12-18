@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Select Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Select Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-select> provides select functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the select directive from the angular-awesome package:</p>
         <pre>// Import the select directive
-import { WaSelectDirective } from 'angular-awesome/select';</pre>
+import { WaSelectWrapperComponent } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -538,7 +539,7 @@ onSelectInvalid(event: CustomEvent): void {
         {{ option.label }}
       &lt;/wa-option&gt;
     &lt;/wa-select-wrapper&gt;
-    
+
     &lt;div&gt;Selected value: {{ selectedValue }}&lt;/div&gt;
   `
 })
@@ -552,13 +553,13 @@ export class SelectDemoComponent {
   isDisabled = false;
   isMultiple = false;
   isWithClear = true;
-  
+
   options = [
     { value: &#39;option1&#39;, label: &#39;Option 1&#39;, disabled: false },
     { value: &#39;option2&#39;, label: &#39;Option 2&#39;, disabled: false },
     { value: &#39;option3&#39;, label: &#39;Option 3&#39;, disabled: true }
   ];
-  
+
   onSelectionChange(event: Event): void {
     this.selectedValue = (event.target as HTMLSelectElement).value;
     console.log(&#39;Selection changed:&#39;, this.selectedValue);
@@ -576,9 +577,9 @@ export class SelectDemoComponent {
     &lt;wa-option value=&quot;green&quot;&gt;Green&lt;/wa-option&gt;
     &lt;wa-option value=&quot;blue&quot;&gt;Blue&lt;/wa-option&gt;
   &lt;/wa-select-wrapper&gt;
-  
+
   &lt;div&gt;Your favorite color is: {{ favoriteColor }}&lt;/div&gt;
-  
+
   &lt;button type=&quot;submit&quot; [disabled]=&quot;selectForm.invalid&quot;&gt;Submit&lt;/button&gt;
 &lt;/form&gt;
 </code></pre>
@@ -596,7 +597,7 @@ interface Country {
   template: `
     &lt;div class=&quot;country-form&quot;&gt;
       &lt;h2&gt;Select Your Country&lt;/h2&gt;
-      
+
       &lt;wa-select-wrapper 
         label=&quot;Country&quot; 
         [withClear]=&quot;true&quot;
@@ -604,12 +605,12 @@ interface Country {
         [(ngModel)]=&quot;selectedCountry&quot;
         (changeEvent)=&quot;onCountryChange($event)&quot;
         [required]=&quot;true&quot;&gt;
-        
+
         &lt;wa-option *ngFor=&quot;let country of countries&quot; [value]=&quot;country.code&quot;&gt;
           {{ country.name }} ({{ country.code }})
         &lt;/wa-option&gt;
       &lt;/wa-select-wrapper&gt;
-      
+
       &lt;div *ngIf=&quot;selectedCountry&quot; class=&quot;selected-country&quot;&gt;
         &lt;h3&gt;Selected Country&lt;/h3&gt;
         &lt;p&gt;Code: {{ getCountryByCode(selectedCountry)?.code }}&lt;/p&gt;
@@ -623,7 +624,7 @@ interface Country {
       max-width: 500px;
       margin: 0 auto;
     }
-    
+
     .selected-country {
       margin-top: 20px;
       padding: 15px;
@@ -636,7 +637,7 @@ interface Country {
 export class CountrySelectorComponent implements OnInit {
   countries: Country[] = [];
   selectedCountry: string = &#39;&#39;;
-  
+
   ngOnInit(): void {
     // In a real app, this would come from an API
     this.countries = [
@@ -657,11 +658,11 @@ export class CountrySelectorComponent implements OnInit {
       { code: &#39;EG&#39;, name: &#39;Egypt&#39;, continent: &#39;Africa&#39; }
     ];
   }
-  
+
   onCountryChange(event: Event): void {
     console.log(&#39;Country changed:&#39;, this.selectedCountry);
   }
-  
+
   getCountryByCode(code: string): Country | undefined {
     return this.countries.find(country =&gt; country.code === code);
   }
@@ -675,19 +676,19 @@ export class CountrySelectorComponent implements OnInit {
   [backgroundColor]=&quot;&#39;#f8f9fa&#39;&quot;
   [borderColor]=&quot;&#39;#007bff&#39;&quot;
   [boxShadow]=&quot;&#39;0 0 0 0.2rem rgba(0,123,255,.25)&#39;&quot;&gt;
-  
+
   &lt;!-- Europe --&gt;
   &lt;div style=&quot;padding: 8px 12px; font-weight: bold; color: #6c757d; background-color: #e9ecef;&quot;&gt;Europe&lt;/div&gt;
   &lt;wa-option value=&quot;paris&quot;&gt;Paris, France&lt;/wa-option&gt;
   &lt;wa-option value=&quot;rome&quot;&gt;Rome, Italy&lt;/wa-option&gt;
   &lt;wa-option value=&quot;barcelona&quot;&gt;Barcelona, Spain&lt;/wa-option&gt;
-  
+
   &lt;!-- Asia --&gt;
   &lt;div style=&quot;padding: 8px 12px; font-weight: bold; color: #6c757d; background-color: #e9ecef;&quot;&gt;Asia&lt;/div&gt;
   &lt;wa-option value=&quot;tokyo&quot;&gt;Tokyo, Japan&lt;/wa-option&gt;
   &lt;wa-option value=&quot;bangkok&quot;&gt;Bangkok, Thailand&lt;/wa-option&gt;
   &lt;wa-option value=&quot;singapore&quot;&gt;Singapore&lt;/wa-option&gt;
-  
+
   &lt;!-- Americas --&gt;
   &lt;div style=&quot;padding: 8px 12px; font-weight: bold; color: #6c757d; background-color: #e9ecef;&quot;&gt;Americas&lt;/div&gt;
   &lt;wa-option value=&quot;newyork&quot;&gt;New York, USA&lt;/wa-option&gt;
@@ -700,14 +701,14 @@ export class CountrySelectorComponent implements OnInit {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

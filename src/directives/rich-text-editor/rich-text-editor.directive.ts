@@ -11,7 +11,7 @@ import { syncFormValidationState } from '../shared/form-validation-state';
 
 export interface RichTextEditorSwatch {
   color: string;
-  label: string;
+  label?: string;
 }
 
 export type RichTextEditorImage = string | { src: string; alt?: string };
@@ -49,6 +49,10 @@ export interface WaRichTextEditorSuggestionsErrorDetail {
 export interface WaRichTextEditorElement extends HTMLElement {
   value: string;
   defaultValue: string;
+  textColors?: string | readonly (string | RichTextEditorSwatch)[];
+  imageProvider?: (file?: File) => Promise<RichTextEditorImage | null | undefined>;
+  checkValidity(): boolean;
+  reportValidity(): boolean;
   readonly view?: unknown;
   readonly textValue: string;
   readonly selectedText: string;
@@ -94,6 +98,7 @@ export interface WaRichTextEditorElement extends HTMLElement {
     '(focus)': 'forward($event, waFocus)',
     '(blur)': 'handleBlur($event)',
     '(selectionchange)': 'forward($event, selectionChange)',
+    '(wa-select)': 'forward($event, waSelect)',
     '(wa-invalid)': 'forward($event, waInvalid)',
     '(wa-suggestions-error)': 'forward($event, waSuggestionsError)'
   }
@@ -140,7 +145,12 @@ export class WaRichTextEditorDirective implements OnChanges, OnInit, DoCheck, Co
   @Input() imageProvider?: (file?: File) => Promise<RichTextEditorImage | null | undefined>;
   @Input() embedProvider?: (input: string) => Promise<RichTextEditorEmbed | null | undefined>;
   @Input() suggestions?: readonly RichTextEditorSuggestionSource[];
-  @Input() validationTarget?: HTMLElement;
+  @Input() get validationTarget(): HTMLElement | undefined { return this.nativeElement.validationTarget; }
+  set validationTarget(target: HTMLElement | undefined) {
+    if (!Object.getOwnPropertyDescriptor(Object.getPrototypeOf(this.nativeElement), 'validationTarget')?.get) {
+      this.renderer.setProperty(this.nativeElement, 'validationTarget', target);
+    }
+  }
   @Input() form?: string | null;
 
   @Input() contentMinHeight?: string;
@@ -156,6 +166,7 @@ export class WaRichTextEditorDirective implements OnChanges, OnInit, DoCheck, Co
   @Output() waFocus = new EventEmitter<Event>();
   @Output() waBlur = new EventEmitter<Event>();
   @Output() selectionChange = new EventEmitter<Event>();
+  @Output() waSelect = new EventEmitter<Event>();
   @Output() waInvalid = new EventEmitter<Event>();
   @Output() waSuggestionsError = new EventEmitter<CustomEvent<WaRichTextEditorSuggestionsErrorDetail>>();
 
@@ -198,7 +209,7 @@ export class WaRichTextEditorDirective implements OnChanges, OnInit, DoCheck, Co
     }
     if (changes['value']) this.renderer.setProperty(element, 'value', this.value ?? '');
 
-    for (const property of ['textColors', 'highlightColors', 'imageProvider', 'embedProvider', 'validationTarget'] as const) {
+    for (const property of ['textColors', 'highlightColors', 'imageProvider', 'embedProvider'] as const) {
       if (changes[property]) this.renderer.setProperty(element, property, this[property]);
     }
     if (changes['suggestions']) this.renderer.setProperty(element, 'suggestions', this.suggestions ?? []);

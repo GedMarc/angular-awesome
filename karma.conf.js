@@ -1,11 +1,23 @@
 // Karma configuration file, see link for more information
 // https://karma-runner.github.io/1.0/config/configuration-file.html
 
+// glob 14 returns native paths. Karma compares them to slash-separated URLs.
+function normalizeWindowsPaths(fileList) {
+  const glob = fileList._glob.bind(fileList);
+  fileList._glob = pattern => {
+    const results = glob(pattern.replaceAll('\\', '/'));
+    results.found = results.found.map(file => file.replaceAll('\\', '/'));
+    return results;
+  };
+}
+normalizeWindowsPaths.$inject = ['fileList'];
+
 module.exports = function (config) {
   config.set({
     basePath: '',
-    frameworks: ['jasmine'],
+    frameworks: process.platform === 'win32' ? ['jasmine', 'windowsPaths'] : ['jasmine'],
     plugins: [
+      { 'framework:windowsPaths': ['factory', normalizeWindowsPaths] },
       require('karma-jasmine'),
       require('karma-chrome-launcher'),
       require('karma-jasmine-html-reporter'),

@@ -23,6 +23,7 @@ export class WaIncludeDirective implements OnInit, OnChanges {
   @Input() mode?: 'cors' | 'no-cors' | 'same-origin' | string;
 
   // Boolean inputs
+  @Input() withoutFragment?: boolean | string;
   @Input() allowScripts?: boolean | string;
 
   // Event outputs
@@ -56,6 +57,7 @@ export class WaIncludeDirective implements OnInit, OnChanges {
     this.setAttr('mode', this.mode);
 
     // Set boolean attributes (only if true)
+    this.setBooleanAttr('without-fragment', this.withoutFragment);
     this.setBooleanAttr('allow-scripts', this.allowScripts);
   }
 

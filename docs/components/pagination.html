@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,23 +88,23 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Pagination Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Pagination Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle">Pagination splits long lists of content into pages, letting users navigate between them. Use it to keep large result sets manageable in tables, search results, product listings, and galleries.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
-        <p></p>
+        <p>Pagination splits long lists of content into pages, letting users navigate between them. Use it to keep large result sets manageable in tables, search results, product listings, and galleries.</p>
       </section>
 
       <section>
         <h2>Import</h2>
         <p>Import the pagination directive from the angular-awesome package:</p>
         <pre>// Import the pagination directive
-import { WaPaginationDirective } from 'angular-awesome/pagination';</pre>
+import { WaPaginationDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -169,14 +170,29 @@ onPageChange(event: CustomEvent) {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+        <p>The component exposes numerous CSS parts for styling, including <code>pagination</code>, <code>button</code>, <code>previous-button</code>, <code>next-button</code>, <code>first-button</code>, <code>last-button</code>, <code>pages</code>, <code>page</code>, <code>page-current</code>, <code>ellipsis</code>, <code>summary</code>, and <code>label</code>.</p>
+<blockquote>
+<p><strong>Deprecation:</strong> The <code>base</code> CSS part is deprecated. Use the <code>pagination</code> part instead.</p>
+</blockquote>
+<h3>Examples</h3>
+<pre><code class="language-html">&lt;wa-pagination [total]=&quot;237&quot; [pageSize]=&quot;10&quot; [page]=&quot;1&quot; with-summary&gt;&lt;/wa-pagination&gt;
+</code></pre>
+<h3>Notes</h3>
+<ul>
+<li>Pages are 1-based (<code>page=&quot;1&quot;</code> is the first page).</li>
+<li>Use the <code>compact</code> format inside tight spaces such as toolbars and cards.</li>
+<li>When <code>hrefTemplate</code> is a function it is assigned as a DOM property; string templates reflect to the <code>href-template</code> attribute.</li>
+</ul>
+<hr>
+<p>See related components like <a href="../data-grid/data-grid.rules.md">Data Grid</a>, which embeds a <code>&lt;wa-pagination&gt;</code> in its footer.</p>
+
       </section>
-    
+
             </main>
 
             <footer>

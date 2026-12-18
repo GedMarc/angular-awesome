@@ -117,3 +117,7 @@ export * from './services/toast/toast.service';
 export * from './directives/toast/toast.directive';
 export * from './directives/toast/toast-item.directive';
 export * from './directives/toast/toast-container.component';
+
+export * from './directives/ambiance/ambiance.directive';
+export * from './directives/timeline/timeline.directive';
+export * from './directives/timeline-item/timeline-item.directive';

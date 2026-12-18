@@ -8,6 +8,8 @@
 
 > Angular 20+ wrapper directives for the [Web Awesome](https://www.webawesome.com/) web-components framework.
 
+**[Support needed](https://www.patreon.com/GedMarc)** · Donate on Patreon to support maintenance and new component releases.
+
 ## Overview
 
 **Angular Awesome** provides first-class Angular directives that wrap every Web Awesome web component, giving you:
@@ -16,9 +18,13 @@
 - **Template form error-state management** — wrappers participate in Angular validation so template-driven errors and state flags are available without extra plumbing.
 - **No custom schema required** — importing standalone wrappers avoids needing `CUSTOM_ELEMENTS_SCHEMA` just to use Web Awesome tags.
 - **Lazy loading where it matters** — selected components support lazy-loading patterns to reduce initial bundle and render cost.
-- **Full component coverage** — wrappers for all 96 Web Awesome components, plus layout primitives and Angular services.
+- **Full component coverage** — wrappers for all 99 Web Awesome components, plus layout primitives and Angular services.
 - **Type safety** — full TypeScript declarations with strict mode support.
 - **Lightweight** — thin wrappers with zero extra runtime dependencies beyond Angular and Web Awesome.
+
+### New in 3.16.0
+
+Import `WaAmbianceDirective`, `WaTimelineDirective` and `WaTimelineItemDirective` from `angular-awesome`. Lightboxes now support `[(open)]` and `[(index)]`.
 
 ## Prerequisites
 
@@ -26,7 +32,7 @@
 |--------------|----------|
 | Angular      | `>=20.0` |
 | Node.js      | `20+`    |
-| Web Awesome  | `3.15.x` |
+| Web Awesome  | `3.16.x` |
 
 ## Installation
 
@@ -34,7 +40,7 @@
 npm install angular-awesome
 ```
 
-Load the Web Awesome 3.15 stylesheet and scripts in your application. Components such as `wa-rich-text-editor` also require Web Awesome Pro. [Web Awesome setup](https://webawesome.com/docs/)
+Load the Web Awesome 3.16 stylesheet and scripts in your application. Components such as `wa-rich-text-editor` also require Web Awesome Pro. [Web Awesome setup](https://webawesome.com/docs/)
 
 ## Quick Start
 
@@ -79,6 +85,8 @@ export class MyComponent {
 
 ## Development
 
+Use Node.js 22.12+ or 24 for development. The patched tar dependency in the Angular CLI toolchain requires Node.js 22 or newer. The Angular library retains its Angular 20+ peer range.
+
 ### Build
 
 ```bash
@@ -95,6 +103,10 @@ npm run test:headless
 # Interactive (opens Chrome for debugging)
 npm test
 ```
+
+### Pro editor integration tests
+
+Run `npm run test:pro` with Chrome and the extracted Web Awesome Pro 3.16.0 distribution. The test runner looks in `C:\Java\install-parts\webawesome` by default. Set `WEB_AWESOME_PRO_DIR` to use another directory containing `components` and `chunks`. The local test server loads these modules separately from the distributable library.
 
 ### Packaging
 

@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Animation Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Animation Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-animation> provides animation functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the animation directive from the angular-awesome package:</p>
         <pre>// Import the animation directive
-import { WaAnimationDirective } from 'angular-awesome/animation';</pre>
+import { WaAnimationDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -148,7 +149,7 @@ import { WaAnimationDirective } from 'angular-awesome/animation';</pre>
 })
 export class ExampleComponent {
   @ViewChild(&#39;myAnim&#39;) animRef!: ElementRef;
-  
+
   startAnim() {
     this.animRef.nativeElement.play = true;
   }
@@ -204,11 +205,11 @@ export class ExampleComponent {
   onStart() {
     console.log(&#39;Animation started&#39;);
   }
-  
+
   onFinish() {
     console.log(&#39;Animation completed&#39;);
   }
-  
+
   onCancel() {
     console.log(&#39;Animation cancelled&#39;);
   }
@@ -264,7 +265,7 @@ export class ExampleComponent {
   animationName = &#39;bounce&#39;;
   animationDuration = 1000;
   isPlaying = false;
-  
+
   togglePlay() {
     this.isPlaying = !this.isPlaying;
   }
@@ -299,7 +300,7 @@ export class ExampleComponent {
 export class ExampleComponent {
   showAnimation = true;
   animationName = &#39;bounce&#39;;
-  
+
   animations = [
     { name: &#39;bounce&#39;, duration: 1000, autoplay: true, elementClass: &#39;box&#39; },
     { name: &#39;flip&#39;, duration: 1500, autoplay: false, elementClass: &#39;card&#39; },
@@ -321,9 +322,9 @@ export class ExampleComponent {
 export class ExampleComponent implements AfterViewInit {
   @ViewChild(&#39;anim&#39;) animRef!: ElementRef;
   @ViewChild(&#39;target&#39;) targetRef!: ElementRef;
-  
+
   private observer!: IntersectionObserver;
-  
+
   ngAfterViewInit() {
     this.observer = new IntersectionObserver((entries) =&gt; {
       entries.forEach(entry =&gt; {
@@ -332,10 +333,10 @@ export class ExampleComponent implements AfterViewInit {
         }
       });
     }, { threshold: 0.5 });
-    
+
     this.observer.observe(this.targetRef.nativeElement);
   }
-  
+
   ngOnDestroy() {
     if (this.observer) {
       this.observer.disconnect();
@@ -348,14 +349,14 @@ export class ExampleComponent implements AfterViewInit {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

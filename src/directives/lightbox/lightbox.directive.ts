@@ -64,6 +64,8 @@ export class WaLightboxDirective implements OnChanges {
   @Input() slideGap?: string;
   @Input() thumbnailSize?: string;
 
+  @Output() openChange = new EventEmitter<boolean>();
+  @Output() indexChange = new EventEmitter<number>();
   @Output() waShow = new EventEmitter<Event>();
   @Output() waAfterShow = new EventEmitter<Event>();
   @Output() waHide = new EventEmitter<Event & { readonly detail: WaLightboxHideDetail }>();
@@ -85,7 +87,14 @@ export class WaLightboxDirective implements OnChanges {
   }
 
   forward<T extends Event>(event: T, output: EventEmitter<T>): void {
-    if (event.target === this.nativeElement) output.emit(event);
+    if (event.target !== this.nativeElement) return;
+    output.emit(event);
+    if (event.type === 'wa-after-show') this.openChange.emit(true);
+    if (event.type === 'wa-after-hide') this.openChange.emit(false);
+    if (event.type === 'wa-item-change') {
+      const index = (event as Event & { detail?: WaLightboxItemChangeDetail }).detail?.index;
+      if (index != null) this.indexChange.emit(index);
+    }
   }
 
   get items(): WaLightboxItemElement[] {

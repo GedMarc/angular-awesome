@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Popup Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Popup Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-popup> provides popup functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the popup directive from the angular-awesome package:</p>
         <pre>// Import the popup directive
-import { WaPopupDirective } from 'angular-awesome/popup';</pre>
+import { WaPopupDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -300,7 +301,7 @@ import { WaPopupDirective } from 'angular-awesome/popup';</pre>
 <p>When the popup doesn&#39;t have enough room in its preferred placement, it can automatically flip to keep it in view and visually connected to its anchor. To enable this, use the <code>flip</code> attribute. By default, the popup will flip to the opposite placement, but you can configure preferred fallback placements using <code>flip-fallback-placement</code> and <code>flip-fallback-strategy</code>.</p>
 <pre><code class="language-html">&lt;div class=&quot;flip-examples&quot; style=&quot;overflow: auto; height: 300px; padding: 100px 20px;&quot;&gt;
   &lt;p&gt;Scroll the container to see how the popup flips to prevent clipping.&lt;/p&gt;
-  
+
   &lt;div class=&quot;example&quot; style=&quot;margin-bottom: 200px;&quot;&gt;
     &lt;button id=&quot;flip-anchor&quot;&gt;Flip Enabled&lt;/button&gt;
     &lt;wa-popup anchor=&quot;flip-anchor&quot; placement=&quot;bottom&quot; flip active&gt;
@@ -309,7 +310,7 @@ import { WaPopupDirective } from 'angular-awesome/popup';</pre>
       &lt;/div&gt;
     &lt;/wa-popup&gt;
   &lt;/div&gt;
-  
+
   &lt;div class=&quot;example&quot;&gt;
     &lt;button id=&quot;no-flip-anchor&quot;&gt;No Flip&lt;/button&gt;
     &lt;wa-popup anchor=&quot;no-flip-anchor&quot; placement=&quot;bottom&quot; active&gt;
@@ -324,7 +325,7 @@ import { WaPopupDirective } from 'angular-awesome/popup';</pre>
 <p>While using the <code>flip</code> attribute, you can customize the placement of the popup when the preferred placement doesn&#39;t have room. For this, use <code>flip-fallback-placements</code> and <code>flip-fallback-strategy</code>.</p>
 <pre><code class="language-html">&lt;div class=&quot;flip-fallback-examples&quot; style=&quot;overflow: auto; height: 300px; padding: 100px 20px;&quot;&gt;
   &lt;p&gt;Scroll the container to see how the popup changes its fallback placement to prevent clipping.&lt;/p&gt;
-  
+
   &lt;div class=&quot;example&quot; style=&quot;margin-bottom: 200px;&quot;&gt;
     &lt;button id=&quot;fallback-anchor&quot;&gt;With Fallbacks&lt;/button&gt;
     &lt;wa-popup 
@@ -346,7 +347,7 @@ import { WaPopupDirective } from 'angular-awesome/popup';</pre>
 <p>When a popup is longer than its anchor, it risks overflowing. In this case, use the <code>shift</code> attribute to shift the popup along its axis and back into view. You can customize the shift behavior using <code>shift-boundary</code> and <code>shift-padding</code>.</p>
 <pre><code class="language-html">&lt;div class=&quot;shift-examples&quot; style=&quot;overflow: auto; width: 300px;&quot;&gt;
   &lt;p&gt;Toggle the switch to see the difference.&lt;/p&gt;
-  
+
   &lt;div class=&quot;example&quot;&gt;
     &lt;button id=&quot;shift-anchor&quot; style=&quot;margin-left: 5px;&quot;&gt;Shift Enabled&lt;/button&gt;
     &lt;wa-popup anchor=&quot;shift-anchor&quot; placement=&quot;bottom&quot; shift active&gt;
@@ -355,7 +356,7 @@ import { WaPopupDirective } from 'angular-awesome/popup';</pre>
       &lt;/div&gt;
     &lt;/wa-popup&gt;
   &lt;/div&gt;
-  
+
   &lt;div class=&quot;example&quot;&gt;
     &lt;button id=&quot;no-shift-anchor&quot; style=&quot;margin-left: 5px;&quot;&gt;No Shift&lt;/button&gt;
     &lt;wa-popup anchor=&quot;no-shift-anchor&quot; placement=&quot;bottom&quot; active&gt;
@@ -370,7 +371,7 @@ import { WaPopupDirective } from 'angular-awesome/popup';</pre>
 <p>Use the <code>auto-size</code> attribute to tell the popup to resize when necessary to prevent it from overflowing. Possible values are <code>horizontal</code>, <code>vertical</code>, and <code>both</code>. You can use <code>auto-size-boundary</code> and <code>auto-size-padding</code> to customize the behavior of this option.</p>
 <pre><code class="language-html">&lt;div class=&quot;auto-size-examples&quot; style=&quot;overflow: auto; width: 300px; height: 300px;&quot;&gt;
   &lt;p&gt;Scroll the container to see the popup resize as its available space changes.&lt;/p&gt;
-  
+
   &lt;div class=&quot;example&quot;&gt;
     &lt;button id=&quot;auto-size-anchor&quot; style=&quot;margin: 50px;&quot;&gt;Auto-size&lt;/button&gt;
     &lt;wa-popup anchor=&quot;auto-size-anchor&quot; placement=&quot;bottom&quot; auto-size=&quot;both&quot; active&gt;
@@ -398,7 +399,7 @@ import { WaPopupDirective } from 'angular-awesome/popup';</pre>
       &lt;/div&gt;
     &lt;/wa-popup&gt;
   &lt;/div&gt;
-  
+
   &lt;div class=&quot;example&quot;&gt;
     &lt;button id=&quot;no-hover-bridge-anchor&quot;&gt;Without Hover Bridge&lt;/button&gt;
     &lt;wa-popup 
@@ -453,7 +454,7 @@ import { WaPopupDirective } from &#39;@angular-awesome/directives/popup&#39;;
         This popup triggers events when repositioned.
       &lt;/div&gt;
     &lt;/wa-popup&gt;
-    
+
     &lt;div class=&quot;event-log&quot;&gt;
       &lt;p&gt;Repositioned: {{ repositionCount }} times&lt;/p&gt;
       &lt;button (click)=&quot;togglePopup()&quot;&gt;Toggle Popup&lt;/button&gt;
@@ -465,18 +466,18 @@ import { WaPopupDirective } from &#39;@angular-awesome/directives/popup&#39;;
 export class PopupEventsDemoComponent implements AfterViewInit {
   @ViewChild(&#39;eventPopup&#39;) popup!: ElementRef;
   @ViewChild(&#39;eventAnchor&#39;) anchor!: ElementRef;
-  
+
   repositionCount = 0;
-  
+
   ngAfterViewInit() {
     // Initial setup
   }
-  
+
   togglePopup() {
     const popupEl = this.popup.nativeElement;
     popupEl.active = !popupEl.active;
   }
-  
+
   onReposition(event: CustomEvent) {
     this.repositionCount++;
     console.log(&#39;Popup repositioned&#39;);
@@ -520,14 +521,14 @@ export class PopupEventsDemoComponent implements AfterViewInit {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

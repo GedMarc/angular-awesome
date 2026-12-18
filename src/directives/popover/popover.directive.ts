@@ -245,6 +245,7 @@ export class WaPopoverDirective implements OnInit, OnChanges, OnDestroy {
 
     if (typeof anchor === 'string') {
       this.anchorUpdate = undefined;
+      if (!element.hasAttribute('for')) this.renderer.setProperty(element, 'anchor', null);
       this.setAttr('anchor', anchor);
       this.setAttr('for', anchor);
       return;

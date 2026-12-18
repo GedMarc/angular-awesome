@@ -123,3 +123,7 @@ Ensure the Angular generator also creates:
 * `index.ts` export barrel
 * `README.md` referencing this `rules.md`
 * `examples.md` with placement, distance, skidding, arrow, flip, shift, auto-size, sync, and hover-bridge samples.
+
+## Web Awesome 3.16
+
+Bind `anchor` to an element, a trigger ID or a virtual object with `getBoundingClientRect()`. Virtual anchors position the popover without managing trigger focus.

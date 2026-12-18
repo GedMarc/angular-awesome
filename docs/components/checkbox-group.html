@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,23 +88,23 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>CheckboxGroup Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>CheckboxGroup Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle">Checkbox groups give a set of related <wa-checkbox> or <wa-switch> elements a shared label, hint, and</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
-        <p></p>
+        <p>Checkbox groups give a set of related <wa-checkbox> or <wa-switch> elements a shared label, hint, and</p>
       </section>
 
       <section>
         <h2>Import</h2>
         <p>Import the checkboxGroup directive from the angular-awesome package:</p>
         <pre>// Import the checkboxGroup directive
-import { WaCheckboxGroupDirective } from 'angular-awesome/checkbox-group';</pre>
+import { WaCheckboxGroupDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -171,15 +172,146 @@ import { WaCheckboxGroupDirective } from 'angular-awesome/checkbox-group';</pre>
 
       <section>
         <h2>API Reference</h2>
-        
+        <h3>Inputs</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Binding Required</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>label</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The group&#39;s label. Required for proper accessibility. Use the <code>label</code> slot for HTML labels.</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Descriptive hint text. Use the <code>hint</code> slot for HTML hints.</td>
+</tr>
+<tr>
+<td><code>orientation</code></td>
+<td><code>&#39;horizontal&#39; | &#39;vertical&#39;</code></td>
+<td>No</td>
+<td>The orientation in which grouped checkboxes are shown. Defaults to <code>vertical</code>.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>&#39;xs&#39; | &#39;s&#39; | &#39;m&#39; | &#39;l&#39; | &#39;xl&#39; | &#39;small&#39; | &#39;medium&#39; | &#39;large&#39;</code></td>
+<td>No</td>
+<td>Applied to all <code>&lt;wa-checkbox&gt;</code> and <code>&lt;wa-switch&gt;</code> items inside the group.</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td><code>boolean | string</code></td>
+<td>Yes</td>
+<td>Adds a visual required indicator to the label. Enforce on individual checkboxes via <code>required</code>.</td>
+</tr>
+<tr>
+<td><code>withLabel</code></td>
+<td><code>boolean | string</code></td>
+<td>Yes</td>
+<td>SSR only — set when slotting in a <code>label</code> element.</td>
+</tr>
+<tr>
+<td><code>withHint</code></td>
+<td><code>boolean | string</code></td>
+<td>Yes</td>
+<td>SSR only — set when slotting in a <code>hint</code> element.</td>
+</tr>
+</tbody></table>
+<h3>Slots</h3>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(default)</code></td>
+<td>Where <code>&lt;wa-checkbox&gt;</code> or <code>&lt;wa-switch&gt;</code> elements are placed.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>The group&#39;s label. Alternatively, use the <code>label</code> attribute.</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td>Text describing how to use the group. Alternatively, use <code>hint</code>.</td>
+</tr>
+</tbody></table>
+<h3>Methods</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>nativeElement</code></td>
+<td>Getter exposing the underlying DOM element.</td>
+</tr>
+</tbody></table>
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        <p>The default gap between checkboxes is <code>0.75em</code>. Set <code>styleGap</code> to override it.</p>
-        
+        <h3>Styling Inputs</h3>
+<p>These Angular-style inputs map to the CSS custom properties exposed by the underlying component:</p>
+<ul>
+<li><code>styleGap</code> → <code>--gap</code> (the gap between grouped checkboxes, default <code>0.75em</code>)</li>
+</ul>
+<h3>CSS Custom Properties</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--gap</code></td>
+<td>The gap between grouped checkboxes.</td>
+<td><code>0.75em</code></td>
+</tr>
+</tbody></table>
+<h3>CSS Parts</h3>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>form-control</code></td>
+<td>The form control that wraps the label, group, and hint.</td>
+</tr>
+<tr>
+<td><code>form-control-label</code></td>
+<td>The label&#39;s wrapper.</td>
+</tr>
+<tr>
+<td><code>form-control-input</code></td>
+<td>The element wrapping the grouped checkboxes (<code>role=&quot;group&quot;</code>).</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td>The hint&#39;s wrapper.</td>
+</tr>
+</tbody></table>
+
       </section>
-    
+
             </main>
 
             <footer>

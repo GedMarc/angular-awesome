@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Checkbox Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Checkbox Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-checkbox> provides checkbox functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the checkbox directive from the angular-awesome package:</p>
         <pre>// Import the checkbox directive
-import { WaCheckboxDirective } from 'angular-awesome/checkbox';</pre>
+import { WaCheckboxDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -164,7 +165,7 @@ import { WaCheckboxDirective } from 'angular-awesome/checkbox';</pre>
   &lt;wa-checkbox [(ngModel)]=&quot;user.acceptTerms&quot; name=&quot;acceptTerms&quot; required&gt;
     I accept the terms and conditions
   &lt;/wa-checkbox&gt;
-  
+
   &lt;!-- With validation and error message --&gt;
   &lt;div&gt;
     &lt;wa-checkbox [(ngModel)]=&quot;user.subscribe&quot; name=&quot;subscribe&quot; #subscribe=&quot;ngModel&quot; required&gt;
@@ -174,7 +175,7 @@ import { WaCheckboxDirective } from 'angular-awesome/checkbox';</pre>
       This field is required
     &lt;/div&gt;
   &lt;/div&gt;
-  
+
   &lt;button type=&quot;submit&quot; [disabled]=&quot;!myForm.valid&quot;&gt;Submit&lt;/button&gt;
 &lt;/form&gt;
 </code></pre>
@@ -184,7 +185,7 @@ import { WaCheckboxDirective } from 'angular-awesome/checkbox';</pre>
   &lt;wa-checkbox formControlName=&quot;acceptTerms&quot;&gt;
     I accept the terms and conditions
   &lt;/wa-checkbox&gt;
-  
+
   &lt;!-- With validation and error message --&gt;
   &lt;div&gt;
     &lt;wa-checkbox formControlName=&quot;subscribe&quot;&gt;
@@ -196,7 +197,7 @@ import { WaCheckboxDirective } from 'angular-awesome/checkbox';</pre>
       This field is required
     &lt;/div&gt;
   &lt;/div&gt;
-  
+
   &lt;button type=&quot;submit&quot; [disabled]=&quot;myForm.invalid&quot;&gt;Submit&lt;/button&gt;
 &lt;/form&gt;
 </code></pre>
@@ -210,16 +211,16 @@ import { FormBuilder, FormGroup, Validators } from &#39;@angular/forms&#39;;
 })
 export class CheckboxFormExampleComponent implements OnInit {
   myForm!: FormGroup;
-  
+
   constructor(private fb: FormBuilder) {}
-  
+
   ngOnInit(): void {
     this.myForm = this.fb.group({
       acceptTerms: [false, Validators.requiredTrue],
       subscribe: [false, Validators.required]
     });
   }
-  
+
   onSubmit(): void {
     if (this.myForm.valid) {
       console.log(this.myForm.value);
@@ -275,7 +276,7 @@ export class CheckboxExampleComponent {
   onCheckboxChange(isChecked: boolean): void {
     console.log(`Checkbox is now ${isChecked ? &#39;checked&#39; : &#39;unchecked&#39;}`);
   }
-  
+
   onInvalid(event: Event): void {
     console.log(&#39;Checkbox validation failed&#39;);
   }
@@ -304,15 +305,15 @@ import { WaCheckboxDirective } from &#39;./checkbox.directive&#39;;
 })
 export class CheckboxDemoComponent {
   @ViewChild(&#39;myCheckbox&#39;) checkbox!: WaCheckboxDirective;
-  
+
   focusCheckbox(): void {
     this.checkbox.focus();
   }
-  
+
   clickCheckbox(): void {
     this.checkbox.click();
   }
-  
+
   setInvalid(): void {
     this.checkbox.setCustomValidity(&#39;This checkbox is invalid&#39;);
   }
@@ -395,14 +396,14 @@ export class CheckboxDemoComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

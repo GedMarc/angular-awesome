@@ -74,3 +74,7 @@ Ensure that embedded content meets accessibility standards and provides alternat
 ---
 
 ✅ Ready for generation and packaging in the Web Awesome Angular library.
+
+## Web Awesome 3.16
+
+Set `withoutFragment` to include the whole fetched file even when the URL contains a fragment.

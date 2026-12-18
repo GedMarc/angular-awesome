@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,8 +88,8 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Lightbox Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
-                <p class="subtitle">Import WaLightboxDirective and WaLightboxItemDirective from angular-awesome. Place one or more lightbox items inside the gallery.</p>
+                <h1>Lightbox Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
+                <p class="subtitle">Import WaLightboxDirective and WaLightboxItemDirective from angular-awesome. Place one or more lightbox items inside the gallery.</p>
             </header>
 
             <main>
@@ -96,7 +97,7 @@
 
       <section>
         <h2>Overview</h2>
-        <p>Import `WaLightboxDirective` and `WaLightboxItemDirective` from `angular-awesome`. Place one or more lightbox items inside the gallery.</p>
+        <p>Import WaLightboxDirective and WaLightboxItemDirective from angular-awesome. Place one or more lightbox items inside the gallery.</p>
       </section>
 
       <section>
@@ -153,6 +154,7 @@ import { WaLightboxDirective } from 'angular-awesome';</pre>
 </tbody></table>
 <p>Call <code>next()</code>, <code>previous()</code>, <code>zoomIn()</code>, or <code>zoomOut()</code> on the directive. Read <code>items</code> and <code>currentItem</code> to implement custom actions.</p>
 <p>Both camelCase and native output names are available. <code>waShow</code> and <code>waHide</code> are cancelable. <code>waAfterShow</code> and <code>waAfterHide</code> fire after transitions. <code>waItemChange</code> carries the current and previous indices and items.</p>
+<p>Use <code>[(open)]</code> to track completed transitions and <code>[(index)]</code> to follow the current item.</p>
 <p>Use the <code>actions</code> slot for toolbar buttons. Override the built-in icons with the <code>close-icon</code>, <code>previous-icon</code>, <code>next-icon</code>, <code>zoom-in-icon</code>, and <code>zoom-out-icon</code> slots.</p>
 
       </section>

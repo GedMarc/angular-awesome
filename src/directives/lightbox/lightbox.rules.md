@@ -20,6 +20,8 @@ Call `next()`, `previous()`, `zoomIn()`, or `zoomOut()` on the directive. Read `
 
 Both camelCase and native output names are available. `waShow` and `waHide` are cancelable. `waAfterShow` and `waAfterHide` fire after transitions. `waItemChange` carries the current and previous indices and items.
 
+Use `[(open)]` to track completed transitions and `[(index)]` to follow the current item.
+
 Use the `actions` slot for toolbar buttons. Override the built-in icons with the `close-icon`, `previous-icon`, `next-icon`, `zoom-in-icon`, and `zoom-out-icon` slots.
 
 ## Styling
