@@ -40,6 +40,7 @@ try {
             <a href="../index.html">Home</a> |
             <a href="../components.html">Components</a> |
             <a href="../rules.html">Rules & Guidelines</a> |
+            <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
             <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
         </div>
     </header>
@@ -88,6 +89,17 @@ const componentDirs = fs.readdirSync(componentsDir)
   .filter(dir => fs.statSync(path.join(componentsDir, dir)).isDirectory())
   // Skip legacy misspelled directory to avoid duplicate tooltip docs
   .filter(dir => dir !== 'tooltitp');
+
+// Public names that differ from the directory naming convention.
+const wrapperNames = {
+  breadcrumbs: 'WaBreadcrumbDirective',
+  combobox: 'WaComboboxComponent',
+  'layout-align': 'WaLayoutAlignItemsDirective',
+  page: 'WaPageComponent',
+  select: 'WaSelectWrapperComponent',
+  'tab-group': 'WaTabGroupComponent',
+  'text-area': 'WaTextareaComponent'
+};
 
 // Process each component
 componentDirs.forEach(componentDir => {
@@ -188,18 +200,22 @@ componentDirs.forEach(componentDir => {
     componentOverview = overviewSectionMatch[1];
   }
 
+  if (!componentOverview && descriptionOverviewMatch) {
+    componentOverview = componentDescription;
+  }
+
   // Convert markdown to HTML for examples
   const exampleHtml = marked.parse(exampleContent);
 
   // Extract API reference and styling sections from rules file
   let apiSection = '';
-  const apiMatch = rulesContent.match(/## API Reference\n\n(.*?)(\n\n## |$)/s);
+  const apiMatch = rulesContent.match(/## API Reference\r?\n\r?\n(.*?)(\r?\n\r?\n## |$)/s);
   if (apiMatch) {
     apiSection = marked.parse(apiMatch[1]);
   }
 
   let stylingSection = '';
-  const stylingMatch = rulesContent.match(/## Styling\n\n(.*?)(\n\n## |$)/s);
+  const stylingMatch = rulesContent.match(/## Styling\r?\n\r?\n(.*?)(\r?\n\r?\n## |$)/s);
   if (stylingMatch) {
     stylingSection = marked.parse(stylingMatch[1]);
   }
@@ -233,7 +249,7 @@ componentDirs.forEach(componentDir => {
         <h2>Import</h2>
         <p>Import the ${componentName} directive from the angular-awesome package:</p>
         <pre>// Import the ${componentName} directive
-import { Wa${componentClassName}Directive } from 'angular-awesome';</pre>
+import { ${wrapperNames[componentDir] || `Wa${componentClassName}Directive`} } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -250,11 +266,11 @@ import { Wa${componentClassName}Directive } from 'angular-awesome';</pre>
         <h2>Styling</h2>
         ${stylingSection}
       </section>
-    `);
+`);
 
   // Write the HTML file
   const outputPath = path.join(outputDir, `${componentDir}.html`);
-  fs.writeFileSync(outputPath, html, 'utf8');
+  fs.writeFileSync(outputPath, html.replace(/^[ \t]+$/gm, ''), 'utf8');
 
   console.log(`Generated documentation for ${componentDir}`);
 });
@@ -273,11 +289,17 @@ try {
 // Generate component cards HTML
 let componentCardsHtml = '';
 const componentCategories = {
+  'lightbox': 'data',
+  'counter': 'data',
+  'number-ticker': 'data',
+  'lightbox-item': 'data',
+  'timeline': 'layout',
+  'timeline-item': 'layout',
+  'rich-text-editor': 'input',
   'button': 'input',
   'input': 'input',
   'select': 'input',
   'combobox': 'input',
-  'rich-text-editor': 'input',
   'text-area': 'input',
   'checkbox': 'input',
   'checkbox-group': 'input',
@@ -306,15 +328,10 @@ const componentCategories = {
   'table': 'data',
   'list': 'data',
   'avatar': 'data',
-  'counter': 'data',
-  'number-ticker': 'data',
-  'lightbox': 'data',
-  'lightbox-item': 'data',
   'badge': 'data',
   'tag': 'data',
   'tag-input': 'input',
   'icon': 'utility',
-  'code-highlighter': 'utility',
   'dropdown': 'utility',
   'popover': 'utility',
   'date-picker': 'utility',

@@ -82,3 +82,7 @@ This component binds `value` via `[(ngModel)]` and integrates with Angular forms
 ---
 
 Component reference: `<wa-qr-code>`
+
+## Web Awesome 3.16
+
+Use `image` for a logo URL, `imageBackground` for its background and `imageCoverage` for a fraction from 0 to 1. Check that the resulting code scans.

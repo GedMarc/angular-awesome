@@ -16,7 +16,7 @@ import {
 export class WaTooltipDirective implements AfterViewInit, OnChanges, OnDestroy {
 
   @Input() content?: string;
-  @Input() for!: string;
+  @Input() for?: string | null;
   @Input() placement: 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'right' | 'right-start' | 'right-end' | 'left' | 'left-start' | 'left-end' | string = 'top';
   @Input() disabled?: boolean | string;
   @Input() distance: number | string = 8;

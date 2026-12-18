@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Include Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Include Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-include> provides include functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the include directive from the angular-awesome package:</p>
         <pre>// Import the include directive
-import { WaIncludeDirective } from 'angular-awesome/include';</pre>
+import { WaIncludeDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -334,14 +335,39 @@ export class SecureIncludeExampleComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+        <p>This component does not expose its own styling via CSS custom properties. Use external container styling as needed.</p>
+<h3>Behavior Notes</h3>
+<ul>
+<li>Content is fetched and inserted asynchronously via <code>fetch()</code>.</li>
+<li>The content is inserted into the light DOM of the component.</li>
+<li>Cached across instances for the same <code>src</code>.</li>
+<li>Be cautious with <code>allowScripts</code>: included code is executed as-is and can lead to XSS.</li>
+</ul>
+<h3>Directive Notes</h3>
+<ul>
+<li>This directive does <strong>not</strong> require <code>ngModel</code> or two-way binding.</li>
+<li>No reactive forms support is needed.</li>
+<li>Use Angular&#39;s standard property binding for configuration.</li>
+<li>All events should use <code>Event.AT_TARGET</code> to ensure filtering only on the element.</li>
+</ul>
+<h3>Dependencies</h3>
+<p>This directive depends on:</p>
+<ul>
+<li>No other directives</li>
+<li>Global configuration for content URL trust may be required (e.g. CSP)</li>
+</ul>
+<h3>Accessibility</h3>
+<p>Ensure that embedded content meets accessibility standards and provides alternative content or fails gracefully.</p>
+<hr>
+<p>✅ Ready for generation and packaging in the Web Awesome Angular library.</p>
+
       </section>
-    
+
             </main>
 
             <footer>

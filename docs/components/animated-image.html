@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>AnimatedImage Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>AnimatedImage Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-animated-image> provides animated image functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the animatedImage directive from the angular-awesome package:</p>
         <pre>// Import the animatedImage directive
-import { WaAnimatedImageDirective } from 'angular-awesome/animated-image';</pre>
+import { WaAnimatedImageDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -181,7 +182,7 @@ export class ExampleComponent {
   onImageLoaded(event: Event) {
     console.log(&#39;Image loaded successfully&#39;, event);
   }
-  
+
   onImageError(event: Event) {
     console.error(&#39;Image failed to load&#39;, event);
   }
@@ -204,7 +205,7 @@ export class ExampleComponent {
   animationSrc = &#39;assets/animations/loading.gif&#39;;
   animationAlt = &#39;Loading animation&#39;;
   isPlaying = false;
-  
+
   togglePlay() {
     this.isPlaying = !this.isPlaying;
   }
@@ -237,7 +238,7 @@ export class ExampleComponent {
   showAnimation = true;
   animationSrc = &#39;assets/animations/loading.gif&#39;;
   animationAlt = &#39;Loading animation&#39;;
-  
+
   animations = [
     { src: &#39;assets/animations/walk.gif&#39;, alt: &#39;Walking animation&#39;, autoplay: true },
     { src: &#39;assets/animations/jump.gif&#39;, alt: &#39;Jumping animation&#39;, autoplay: false },
@@ -250,14 +251,14 @@ export class ExampleComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

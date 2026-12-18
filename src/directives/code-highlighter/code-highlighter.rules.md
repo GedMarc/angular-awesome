@@ -4,7 +4,7 @@ Display syntax-highlighted source code with an optional copy button.
 
 ## Overview
 
-Import `WaCodeHighlighterDirective` from `angular-awesome` and load the Web Awesome 3.15 Core element in your application. The element displays plain text when the browser lacks the CSS Custom Highlight API or no language is selected.
+Import `WaCodeHighlighterDirective` from `angular-awesome` and load the Web Awesome 3.16 Core element in your application. The element displays plain text when the browser lacks the CSS Custom Highlight API or no language is selected.
 
 ## API Reference
 

@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Divider Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Divider Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-divider> provides divider functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the divider directive from the angular-awesome package:</p>
         <pre>// Import the divider directive
-import { WaDividerDirective } from 'angular-awesome/divider';</pre>
+import { WaDividerDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -191,11 +192,11 @@ export class DividerExampleComponent {
   dividerWidth = &#39;2px&#39;;
   dividerSpacing = &#39;1rem&#39;;
   isVertical = false;
-  
+
   toggleOrientation() {
     this.isVertical = !this.isVertical;
   }
-  
+
   updateColor(color: string) {
     this.dividerColor = color;
   }
@@ -246,7 +247,7 @@ export class DividerExampleComponent {
 <pre><code class="language-typescript">// In your component
 export class DividerExampleComponent {
   isMobile = window.innerWidth &lt; 768;
-  
+
   @HostListener(&#39;window:resize&#39;)
   onResize() {
     this.isMobile = window.innerWidth &lt; 768;
@@ -258,14 +259,14 @@ export class DividerExampleComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

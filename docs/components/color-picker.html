@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>ColorPicker Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>ColorPicker Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-color-picker> provides color picker functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the colorPicker directive from the angular-awesome package:</p>
         <pre>// Import the colorPicker directive
-import { WaColorPickerDirective } from 'angular-awesome/color-picker';</pre>
+import { WaColorPickerDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -393,14 +394,64 @@ export class ColorPickerDemoComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+        <p>CSS custom properties and parts supported by the underlying component:</p>
+<p>CSS custom properties</p>
+<ul>
+<li>--grid-width: The width of the color grid.</li>
+<li>--grid-height: The height of the color grid.</li>
+<li>--grid-handle-size: The size of the color grid&#39;s handle.</li>
+<li>--slider-height: The height of the hue and alpha sliders.</li>
+<li>--slider-handle-size: The diameter of the slider&#39;s handle.</li>
+</ul>
+<p>CSS parts</p>
+<ul>
+<li>base: <strong>Deprecated (Web Awesome 3.12).</strong> Use the <code>color-picker</code> part instead.</li>
+<li>color-picker: The dropdown panel that holds the grid, sliders, and swatches.</li>
+<li>trigger: The color picker&#39;s dropdown trigger.</li>
+<li>trigger-container: The container that wraps the color picker&#39;s trigger.</li>
+<li>form-control: The form control that wraps the label, input, and hint.</li>
+<li>form-control-label: The label.</li>
+<li>form-control-input: The color picker&#39;s trigger button.</li>
+<li>hint: The hint&#39;s wrapper.</li>
+<li>swatches: The container that holds the swatches.</li>
+<li>swatch: Each individual swatch.</li>
+<li>grid: The color grid.</li>
+<li>grid-handle: The color grid&#39;s handle.</li>
+<li>slider: Hue and opacity sliders.</li>
+<li>slider-handle: Hue and opacity slider handles.</li>
+<li>hue-slider: The hue slider.</li>
+<li>hue-slider-handle: The hue slider&#39;s handle.</li>
+<li>opacity-slider: The opacity slider.</li>
+<li>opacity-slider-handle: The opacity slider&#39;s handle.</li>
+<li>preview: The preview color.</li>
+<li>input: The text input.</li>
+<li>eyedropper-button: The eye dropper button.</li>
+<li>eyedropper-button__base: The eye dropper button&#39;s exported button part.</li>
+<li>eyedropper-button__start: The eye dropper button&#39;s exported start part.</li>
+<li>eyedropper-button__label: The eye dropper button&#39;s exported label part.</li>
+<li>eyedropper-button__end: The eye dropper button&#39;s exported end part.</li>
+<li>eyedropper-button__caret: The eye dropper button&#39;s exported caret part.</li>
+<li>format-button: The format button.</li>
+<li>format-button__base: The format button&#39;s exported button part.</li>
+<li>format-button__start: The format button&#39;s exported start part.</li>
+<li>format-button__label: The format button&#39;s exported label part.</li>
+<li>format-button__end: The format button&#39;s exported end part.</li>
+<li>format-button__caret: The format button&#39;s exported caret part.</li>
+</ul>
+<blockquote>
+<p><strong>Web Awesome 3.12 CSS part changes.</strong> These are shadow-DOM styling hooks only — the Angular inputs are
+unchanged. Migrate any <code>::part(base)</code> selectors to <code>::part(color-picker)</code>, which now targets the dropdown
+panel holding the grid, sliders, and swatches. <code>form-control-input</code> now targets the color picker&#39;s trigger
+button, and the <code>form-control</code> and <code>hint</code> parts are newly exposed.</p>
+</blockquote>
+
       </section>
-    
+
             </main>
 
             <footer>

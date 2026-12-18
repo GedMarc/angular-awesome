@@ -61,3 +61,7 @@ arrowSize: string;       // maps to --wa-tooltip-arrow-size
 * Avoid putting interactive content (e.g., buttons) inside tooltips.
 * Use `trigger="manual"` with the `open` property for programmatic control.
 * The tooltip automatically positions itself to stay within the viewport.
+
+## Web Awesome 3.16
+
+Set `for` to a trigger ID or null to clear the association.

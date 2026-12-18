@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,23 +88,23 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>OtpInput Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>OtpInput Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle">OTP inputs collect one-time passcodes, PINs, and other fixed-length codes, one character per segment. Use them for SMS verification, two-factor authentication, and invite codes.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
-        <p></p>
+        <p>OTP inputs collect one-time passcodes, PINs, and other fixed-length codes, one character per segment. Use them for SMS verification, two-factor authentication, and invite codes.</p>
       </section>
 
       <section>
         <h2>Import</h2>
         <p>Import the otpInput directive from the angular-awesome package:</p>
         <pre>// Import the otpInput directive
-import { WaOtpInputDirective } from 'angular-awesome/otp-input';</pre>
+import { WaOtpInputDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -162,14 +163,32 @@ import { WaOtpInputDirective } from 'angular-awesome/otp-input';</pre>
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+        <p>Use the following CSS custom properties (available as inputs) to fine-tune the segments:</p>
+<pre><code class="language-css">--segment-size           /* Width and height of each segment cell. Default 2.5em. */
+--segment-gap            /* Gap between segments. Default var(--wa-space-xs). */
+--segment-border-radius  /* Corner radius of each segment. */
+--mask-char              /* Character shown when masking. Default &#39;•&#39;. */
+</code></pre>
+<p>CSS parts include <code>label</code>, <code>hint</code>, <code>segments</code>, <code>segment</code>, and <code>segment-literal</code>. The component exposes the <code>--blank</code>, <code>--filled</code>, <code>disabled</code>, <code>readonly</code>, and <code>user-invalid</code> custom states.</p>
+<h3>Examples</h3>
+<pre><code class="language-html">&lt;wa-otp-input [(ngModel)]=&quot;code&quot; [length]=&quot;6&quot; required&gt;&lt;/wa-otp-input&gt;
+</code></pre>
+<h3>Notes</h3>
+<ul>
+<li>A partially-filled field always reports the <code>incomplete</code> validation error, even without <code>required</code>.</li>
+<li>Setting <code>format</code> overrides <code>length</code>; the segment count is derived from the number of <code>#</code> characters.</li>
+<li>Cancel the <code>waComplete</code> event with <code>preventDefault()</code> to stop <code>autosubmit</code> from submitting the form.</li>
+</ul>
+<hr>
+<p>See related components like <a href="../input/input.rules.md">Input</a> for general-purpose text entry.</p>
+
       </section>
-    
+
             </main>
 
             <footer>

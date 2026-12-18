@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Comparison Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Comparison Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-comparison> provides comparison functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the comparison directive from the angular-awesome package:</p>
         <pre>// Import the comparison directive
-import { WaComparisonDirective } from 'angular-awesome/comparison';</pre>
+import { WaComparisonDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -209,7 +210,7 @@ export class ComparisonDemoComponent {
     max-width: 800px;
     margin: 0 auto;
   }
-  
+
   .responsive-container img {
     width: 100%;
     height: auto;
@@ -267,14 +268,101 @@ export class ComparisonDemoComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+        <p>This component exposes several CSS custom properties and parts:</p>
+<h4>CSS Custom Properties</h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--divider-color</code></td>
+<td>Color of the slider divider</td>
+</tr>
+<tr>
+<td><code>--divider-width</code></td>
+<td>Width of the slider line</td>
+</tr>
+<tr>
+<td><code>--handle-color</code></td>
+<td>Color of the slider handle icon</td>
+</tr>
+<tr>
+<td><code>--handle-size</code></td>
+<td>Size of the handle element</td>
+</tr>
+</tbody></table>
+<h4>CSS Parts</h4>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>base</code></td>
+<td>The wrapper container</td>
+</tr>
+<tr>
+<td><code>before</code></td>
+<td>Wrapper for the &quot;before&quot; content</td>
+</tr>
+<tr>
+<td><code>after</code></td>
+<td>Wrapper for the &quot;after&quot; content</td>
+</tr>
+<tr>
+<td><code>divider</code></td>
+<td>The draggable slider divider</td>
+</tr>
+<tr>
+<td><code>handle</code></td>
+<td>The handle shown to drag the divider</td>
+</tr>
+</tbody></table>
+<h3>Custom States</h3>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>CSS Selector</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dragging</code></td>
+<td><code>:state(dragging)</code></td>
+</tr>
+</tbody></table>
+<h3>Usage Example</h3>
+<pre><code class="language-html">&lt;wa-comparison [position]=&quot;position&quot;&gt;
+  &lt;img slot=&quot;before&quot; src=&quot;/assets/image-before.jpg&quot; alt=&quot;Before&quot; /&gt;
+  &lt;img slot=&quot;after&quot; src=&quot;/assets/image-after.jpg&quot; alt=&quot;After&quot; /&gt;
+&lt;/wa-comparison&gt;
+</code></pre>
+<h3>Notes</h3>
+<ul>
+<li>When binding <code>position</code>, both <code>number</code> and string literals like <code>&#39;25&#39;</code> are valid.</li>
+<li><code>change</code> output is only emitted when the user interacts with the slider.</li>
+<li>Always ensure the slot content has equal dimensions for proper visual alignment.</li>
+</ul>
+<h3>Dependencies</h3>
+<p>This component imports and requires:</p>
+<ul>
+<li><a href="../icon/icon.rules.md"><code>&lt;wa-icon&gt;</code></a></li>
+</ul>
+<hr>
+<p>End of <code>comparison.rules.md</code></p>
+
       </section>
-    
+
             </main>
 
             <footer>

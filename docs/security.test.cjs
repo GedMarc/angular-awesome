@@ -35,3 +35,23 @@ test('external documentation scripts and styles use HTTPS, SHA-384 integrity and
   }
   assert.ok(checked > 0, 'Expected external documentation assets to be checked');
 });
+
+test('release pages link to the configured Patreon account and use public imports', () => {
+  const { version, funding } = require('../package.json');
+  assert.equal(funding, 'https://www.patreon.com/GedMarc');
+  const components = ['ambiance', 'code-highlighter', 'counter', 'lightbox', 'lightbox-item',
+    'number-ticker', 'rich-text-editor', 'timeline', 'timeline-item'];
+  const catalog = fs.readFileSync(path.join(__dirname, 'components.html'), 'utf8');
+  for (const name of components) {
+    assert.ok(catalog.includes('components/' + name + '.html'), name);
+  }
+  for (const file of ['index.html', 'components.html', ...components.map(name => 'components/' + name + '.html')]) {
+    const html = fs.readFileSync(path.join(__dirname, file), 'utf8');
+    assert.ok(html.includes('synced with Web Awesome ' + version), file);
+    assert.ok(html.includes('href="' + funding + '"'), file);
+    assert.ok(html.includes('>Support needed</a>'), file);
+    if (file.startsWith('components/')) {
+      assert.match(html, /import \{ Wa\w+Directive \} from 'angular-awesome';/, file);
+    }
+  }
+});

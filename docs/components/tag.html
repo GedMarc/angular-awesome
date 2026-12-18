@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Tag Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Tag Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-tag> provides tag functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the tag directive from the angular-awesome package:</p>
         <pre>// Import the tag directive
-import { WaTagDirective } from 'angular-awesome/tag';</pre>
+import { WaTagDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -219,7 +220,7 @@ import { WaTagDirective } from &#39;@angular-awesome/directives/tag&#39;;
       &gt;
         {{ tag.label }}
       &lt;/wa-tag&gt;
-      
+
       &lt;button (click)=&quot;addTag()&quot;&gt;Add Tag&lt;/button&gt;
     &lt;/div&gt;
   `,
@@ -232,15 +233,15 @@ export class TagDemoComponent {
     { id: 2, label: &#39;React&#39;, variant: &#39;neutral&#39;, appearance: &#39;outlined&#39; },
     { id: 3, label: &#39;Vue&#39;, variant: &#39;success&#39;, appearance: &#39;accent&#39; }
   ];
-  
+
   removeTag(tagToRemove: any) {
     this.tags = this.tags.filter(tag =&gt; tag.id !== tagToRemove.id);
   }
-  
+
   addTag() {
     const variants = [&#39;brand&#39;, &#39;neutral&#39;, &#39;success&#39;, &#39;warning&#39;, &#39;danger&#39;];
     const appearances = [&#39;accent&#39;, &#39;outlined accent&#39;, &#39;filled&#39;, &#39;outlined&#39;, &#39;filled-outlined&#39;];
-    
+
     this.tags.push({
       id: this.tags.length + 1,
       label: `Tag ${this.tags.length + 1}`,
@@ -276,7 +277,7 @@ interface FilterTag {
           {{ tag.label }}
         &lt;/wa-tag&gt;
       &lt;/div&gt;
-      
+
       &lt;div class=&quot;results&quot; *ngIf=&quot;selectedTags.length &gt; 0&quot;&gt;
         &lt;p&gt;Filtered by: {{ selectedTags.join(&#39;, &#39;) }}&lt;/p&gt;
       &lt;/div&gt;
@@ -294,13 +295,13 @@ export class TagFilterComponent {
     { id: 5, label: &#39;Vue&#39;, selected: false },
     { id: 6, label: &#39;Node.js&#39;, selected: false }
   ];
-  
+
   get selectedTags(): string[] {
     return this.filterTags
       .filter(tag =&gt; tag.selected)
       .map(tag =&gt; tag.label);
   }
-  
+
   toggleTag(tag: FilterTag) {
     tag.selected = !tag.selected;
   }
@@ -311,14 +312,14 @@ export class TagFilterComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>FormatDate Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>FormatDate Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-format-date> provides format date functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the formatDate directive from the angular-awesome package:</p>
         <pre>// Import the formatDate directive
-import { WaFormatDateDirective } from 'angular-awesome/format-date';</pre>
+import { WaFormatDateDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -357,7 +358,7 @@ export class FormatDateExampleComponent {
       [(ngModel)]=&quot;eventDate&quot; 
       name=&quot;eventDate&quot;&gt;
   &lt;/div&gt;
-  
+
   &lt;div class=&quot;form-group&quot;&gt;
     &lt;label&gt;Formatted Date:&lt;/label&gt;
     &lt;wa-format-date 
@@ -436,12 +437,12 @@ export class FormatDateExampleComponent {
 export class FormatDateExampleComponent {
   eventName = &#39;Annual Conference&#39;;
   eventDate = new Date(&#39;2023-12-15T09:00:00&#39;);
-  
+
   getRelativeTimeString(date: Date): string {
     const now = new Date();
     const diffMs = date.getTime() - now.getTime();
     const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-    
+
     if (diffDays &gt; 0) {
       return `Starts in ${diffDays} days`;
     } else if (diffDays &lt; 0) {
@@ -485,14 +486,14 @@ export class FormatDateExampleComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

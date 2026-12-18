@@ -125,3 +125,7 @@ These are available via `@ViewChild()` or directly from the native element:
 ---
 
 This documentation is auto-generated alongside the README, spec file, and example for the Web Awesome Angular wrapper directive for `<wa-page>`.
+
+## Web Awesome 3.16
+
+Set `disableSticky` to null to restore the default sticky regions.

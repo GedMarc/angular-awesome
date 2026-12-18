@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,13 +88,13 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Radio Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Radio Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle"><wa-radio> provides radio functionality for Angular applications.</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
         <p></p>
@@ -103,7 +104,7 @@
         <h2>Import</h2>
         <p>Import the radio directive from the angular-awesome package:</p>
         <pre>// Import the radio directive
-import { WaRadioDirective } from 'angular-awesome/radio';</pre>
+import { WaRadioDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -341,7 +342,7 @@ onRadioInvalid(event: CustomEvent): void {
         {{ option.label }}
       &lt;/wa-radio&gt;
     &lt;/wa-radio-group&gt;
-    
+
     &lt;div&gt;Selected value: {{ selectedValue }}&lt;/div&gt;
   `
 })
@@ -352,13 +353,13 @@ export class RadioDemoComponent {
   groupSize = &#39;medium&#39;;
   isRequired = true;
   isDisabled = false;
-  
+
   options = [
     { value: &#39;option1&#39;, label: &#39;Option 1&#39;, disabled: false },
     { value: &#39;option2&#39;, label: &#39;Option 2&#39;, disabled: false },
     { value: &#39;option3&#39;, label: &#39;Option 3&#39;, disabled: true }
   ];
-  
+
   onSelectionChange(event: Event): void {
     this.selectedValue = (event.target as HTMLInputElement).value;
     console.log(&#39;Selection changed:&#39;, this.selectedValue);
@@ -376,16 +377,16 @@ export class RadioDemoComponent {
     &lt;wa-radio value=&quot;green&quot;&gt;Green&lt;/wa-radio&gt;
     &lt;wa-radio value=&quot;blue&quot;&gt;Blue&lt;/wa-radio&gt;
   &lt;/wa-radio-group&gt;
-  
+
   &lt;div&gt;Your favorite color is: {{ favoriteColor }}&lt;/div&gt;
-  
+
   &lt;button type=&quot;submit&quot; [disabled]=&quot;radioForm.invalid&quot;&gt;Submit&lt;/button&gt;
 &lt;/form&gt;
 </code></pre>
 <h2>Real-World Example: Survey Form</h2>
 <pre><code class="language-html">&lt;form #surveyForm=&quot;ngForm&quot; (ngSubmit)=&quot;submitSurvey()&quot;&gt;
   &lt;h2&gt;Customer Satisfaction Survey&lt;/h2&gt;
-  
+
   &lt;wa-radio-group 
     label=&quot;How would you rate our service?&quot; 
     name=&quot;serviceRating&quot; 
@@ -396,7 +397,7 @@ export class RadioDemoComponent {
     &lt;wa-radio value=&quot;average&quot;&gt;Average&lt;/wa-radio&gt;
     &lt;wa-radio value=&quot;poor&quot;&gt;Poor&lt;/wa-radio&gt;
   &lt;/wa-radio-group&gt;
-  
+
   &lt;wa-radio-group 
     label=&quot;How likely are you to recommend us to a friend?&quot; 
     name=&quot;recommendation&quot; 
@@ -408,7 +409,7 @@ export class RadioDemoComponent {
     &lt;wa-radio value=&quot;unlikely&quot;&gt;Unlikely&lt;/wa-radio&gt;
     &lt;wa-radio value=&quot;veryUnlikely&quot;&gt;Very Unlikely&lt;/wa-radio&gt;
   &lt;/wa-radio-group&gt;
-  
+
   &lt;wa-radio-group 
     label=&quot;Which feature do you use most often?&quot; 
     name=&quot;mostUsedFeature&quot; 
@@ -419,13 +420,13 @@ export class RadioDemoComponent {
     &lt;wa-radio value=&quot;feature3&quot;&gt;Feature 3&lt;/wa-radio&gt;
     &lt;wa-radio value=&quot;other&quot;&gt;Other&lt;/wa-radio&gt;
   &lt;/wa-radio-group&gt;
-  
+
   &lt;wa-textarea 
     label=&quot;Additional Comments&quot; 
     name=&quot;comments&quot; 
     [(ngModel)]=&quot;survey.comments&quot;&gt;
   &lt;/wa-textarea&gt;
-  
+
   &lt;button type=&quot;submit&quot; [disabled]=&quot;surveyForm.invalid&quot;&gt;Submit Survey&lt;/button&gt;
 &lt;/form&gt;
 </code></pre>
@@ -434,14 +435,14 @@ export class RadioDemoComponent {
 
       <section>
         <h2>API Reference</h2>
-        
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+
       </section>
-    
+
             </main>
 
             <footer>

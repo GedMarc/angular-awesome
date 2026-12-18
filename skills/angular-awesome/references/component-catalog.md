@@ -129,3 +129,17 @@ These are CSS-class-based attribute directives, not custom element tags. Apply t
 | Scroller | `wa-scroller` directive | Scrollable container with shadow indicators |
 | Page | `wa-page` component | Application shell with header/sidebar/footer slots |
 
+
+## Web Awesome 3.15 and 3.16 additions
+
+| Component | Tag | Common inputs | Forms |
+| --- | --- | --- | --- |
+| Ambiance | `wa-ambiance` | recolor | — |
+| Code Highlighter | `wa-code-highlighter` | code, language, label, withoutCopy, withoutDedent, wrap | — |
+| Counter | `wa-counter` | date, duration, direction, label, largestUnit, smallestUnit, format | — |
+| Lightbox | `wa-lightbox` | open, index, label, loop, withThumbnails, withoutNavigation, withoutCounter | — |
+| Lightbox Item | `wa-lightbox-item` | type, src, srcset, sizes, alt, caption, thumbnail | — |
+| Number Ticker | `wa-number-ticker` | value, startValue, duration, delay, easing, eager, type | — |
+| Rich Text Editor | `wa-rich-text-editor` | value, name, defaultValue, format, label, hint, withLabel | ✅ |
+| Timeline | `wa-timeline` | orientation, markerPlacement, markerAlignment, label | — |
+| Timeline Item | `wa-timeline-item` | variant, withOpposite, withIcon | — |

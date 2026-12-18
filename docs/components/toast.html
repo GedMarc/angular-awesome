@@ -80,6 +80,7 @@
                 </ul>
             </div>
             <div class="sidebar-footer">
+                <a href="https://www.patreon.com/GedMarc" target="_blank" rel="noopener noreferrer" title="Donate on Patreon">Support needed</a> |
                 <a href="https://github.com/GedMarc/angular-awesome" target="_blank">GitHub Repository</a>
             </div>
         </div>
@@ -87,23 +88,23 @@
         <!-- Main Content -->
         <div class="main-content">
             <header>
-                <h1>Toast Component <span class="version-badge">synced with Web Awesome 3.15.0</span></h1>
+                <h1>Toast Component <span class="version-badge">synced with Web Awesome 3.16.0</span></h1>
                 <p class="subtitle">Toasts are small, contextual notifications that appear on the screen and disappear automatically or can be dismissed by the user. This implementation uses the official Web Awesome toast components and supports:</p>
             </header>
 
             <main>
                 <!-- Page content goes here -->
-                
+
       <section>
         <h2>Overview</h2>
-        <p></p>
+        <p>Toasts are small, contextual notifications that appear on the screen and disappear automatically or can be dismissed by the user. This implementation uses the official Web Awesome toast components and supports:</p>
       </section>
 
       <section>
         <h2>Import</h2>
         <p>Import the toast directive from the angular-awesome package:</p>
         <pre>// Import the toast directive
-import { WaToastDirective } from 'angular-awesome/toast';</pre>
+import { WaToastDirective } from 'angular-awesome';</pre>
       </section>
 
       <section>
@@ -151,6 +152,24 @@ export class DemoToastsComponent {
   }
 }
 </code></pre>
+<h2>Icons and interactive content</h2>
+<p>Service toasts show a variant icon by default. Pass <code>icon</code> to replace it, or <code>icon: null</code> to hide it.
+For links, buttons, and other Angular content, pass a <code>TemplateRef</code> to <code>showContent</code>.
+The template keeps its bindings and click handlers; HTML strings are displayed as text.</p>
+<pre><code class="language-html">&lt;ng-template #uploadActions&gt;
+  &lt;strong&gt;Upload complete&lt;/strong&gt;&lt;br /&gt;
+  &lt;a href=&quot;/files&quot;&gt;View file&lt;/a&gt; · &lt;button (click)=&quot;share()&quot;&gt;Share&lt;/button&gt;
+&lt;/ng-template&gt;
+</code></pre>
+<pre><code class="language-ts">import { TemplateRef, ViewChild } from &#39;@angular/core&#39;;
+
+@ViewChild(&#39;uploadActions&#39;) uploadActions!: TemplateRef&lt;unknown&gt;;
+
+uploaded() {
+  this.toasts.showContent(this.uploadActions, { variant: &#39;success&#39;, icon: &#39;cloud-arrow-up&#39; });
+}
+</code></pre>
+<p><code>WaToastDataService.showContent(template, options)</code> exposes the same call in JWebMP-generated Angular code.</p>
 <h2>Placement</h2>
 <p>Change where the toast stack renders on the screen with the <code>placement</code> input, using the official <code>&lt;wa-toast&gt;</code> placement values:</p>
 <pre><code class="language-html">&lt;waa-toast-container placement=&quot;bottom-center&quot;&gt;&lt;/waa-toast-container&gt;
@@ -212,14 +231,159 @@ this.toasts.show(&#39;Large toast&#39;, { size: &#39;large&#39; });
 
       <section>
         <h2>API Reference</h2>
-        
+        <h3>WaToastDirective (standalone directive)</h3>
+<ul>
+<li>selector: <code>wa-toast</code></li>
+<li>purpose: Angular wrapper for the official <code>&lt;wa-toast&gt;</code> Web Component.</li>
+</ul>
+<p>Inputs</p>
+<ul>
+<li><code>placement: ToastPlacement</code> — where to position the toast stack. Default <code>&#39;top-end&#39;</code>.</li>
+</ul>
+<p>Methods</p>
+<ul>
+<li><code>create(message: string, options?: ToastCreateOptions)</code> — delegates to the native element&#39;s <code>create()</code> method.</li>
+</ul>
+<p>Properties</p>
+<ul>
+<li><code>nativeElement</code> — provides direct access to the underlying <code>&lt;wa-toast&gt;</code> element.</li>
+</ul>
+<h3>WaToastItemDirective (standalone directive)</h3>
+<ul>
+<li>selector: <code>wa-toast-item</code></li>
+<li>purpose: Angular wrapper for the official <code>&lt;wa-toast-item&gt;</code> Web Component.</li>
+</ul>
+<p>Inputs</p>
+<ul>
+<li><code>variant: &#39;brand&#39; | &#39;success&#39; | &#39;warning&#39; | &#39;danger&#39; | &#39;neutral&#39;</code> — the visual variant. Default <code>&#39;neutral&#39;</code>.</li>
+<li><code>size: &#39;small&#39; | &#39;medium&#39; | &#39;large&#39;</code> — the size. Default <code>&#39;medium&#39;</code>.</li>
+<li><code>duration: number</code> — auto-dismiss duration in ms. Set to 0 for sticky. Default <code>5000</code>.</li>
+</ul>
+<p>Outputs</p>
+<ul>
+<li><code>(waShow)</code> / <code>(wa-show)</code> — emitted when the toast item begins to show.</li>
+<li><code>(waAfterShow)</code> / <code>(wa-after-show)</code> — emitted after the toast item has finished showing.</li>
+<li><code>(waHide)</code> / <code>(wa-hide)</code> — emitted when the toast item begins to hide.</li>
+<li><code>(waAfterHide)</code> / <code>(wa-after-hide)</code> — emitted after the toast item has finished hiding.</li>
+</ul>
+<p>Methods</p>
+<ul>
+<li><code>hide()</code> — hides the toast item with animation and removes it from the DOM.</li>
+</ul>
+<p>Slots</p>
+<ul>
+<li><code>(default)</code> — the toast item&#39;s message content.</li>
+<li><code>icon</code> — an optional icon to show at the start of the toast item.</li>
+</ul>
+<h3>WaToastContainerComponent (standalone component)</h3>
+<ul>
+<li>selector: <code>waa-toast-container</code></li>
+<li>purpose: Renders the on-screen stack of toasts using <code>&lt;wa-toast&gt;</code> and <code>&lt;wa-toast-item&gt;</code> elements. Subscribes to <code>WaToastService.toasts$</code>.</li>
+</ul>
+<p>Inputs</p>
+<ul>
+<li><code>placement: ToastPlacement</code> — where to anchor the stack. Defaults to value from <code>WaToastService.config.placement</code> (default <code>&#39;top-end&#39;</code>).</li>
+</ul>
+<h3>WaToastService</h3>
+<p>Provided in root. Use to manage toasts programmatically.</p>
+<p>Properties</p>
+<ul>
+<li><code>toasts$: Observable&lt;Toast[]&gt;</code> — list of currently visible toasts.</li>
+<li><code>config: Readonly&lt;Required&lt;ToastConfig&gt;&gt;</code> — effective configuration.</li>
+</ul>
+<p>Methods</p>
+<ul>
+<li><code>setConfig(partial: ToastConfig): void</code> — merge and apply new defaults at runtime.</li>
+<li><code>show(message: string, options?: Partial&lt;Omit&lt;Toast, &#39;id&#39;|&#39;message&#39;|&#39;createdAt&#39;&gt;&gt;): string</code> — show a toast and return its id.</li>
+<li><code>success(message: string, options?: ...)</code> — convenience wrapper for <code>variant: &#39;success&#39;</code>.</li>
+<li><code>warning(message: string, options?: ...)</code> — wrapper for <code>variant: &#39;warning&#39;</code>.</li>
+<li><code>danger(message: string, options?: ...)</code> — wrapper for <code>variant: &#39;danger&#39;</code>.</li>
+<li><code>brand(message: string, options?: ...)</code> — wrapper for <code>variant: &#39;brand&#39;</code>.</li>
+<li><code>neutral(message: string, options?: ...)</code> — wrapper for <code>variant: &#39;neutral&#39;</code>.</li>
+<li><code>update(id: string, changes: Partial&lt;Omit&lt;Toast, &#39;id&#39;|&#39;createdAt&#39;&gt;&gt;): void</code> — update a visible or queued toast.</li>
+<li><code>close(id: string): void</code> — close a toast (visible or queued).</li>
+<li><code>clearAll(): void</code> — remove all toasts and clear timers.</li>
+</ul>
+<h3>Types</h3>
+<p><code>Toast</code></p>
+<ul>
+<li><code>id: string</code></li>
+<li><code>message: string</code></li>
+<li><code>variant?: &#39;brand&#39; | &#39;success&#39; | &#39;warning&#39; | &#39;danger&#39; | &#39;neutral&#39; | string</code></li>
+<li><code>size?: &#39;small&#39; | &#39;medium&#39; | &#39;large&#39; | string</code></li>
+<li><code>duration?: number</code> — ms; 0 means sticky</li>
+<li><code>title?: string</code></li>
+<li><code>createdAt: number</code> — timestamp</li>
+</ul>
+<p><code>ToastConfig</code></p>
+<ul>
+<li><code>placement?: ToastPlacement</code> — default <code>&#39;top-end&#39;</code></li>
+<li><code>max?: number</code> — default 5</li>
+<li><code>duration?: number</code> — default 5000ms</li>
+<li><code>newestOnTop?: boolean</code> — default true</li>
+</ul>
+<p><code>ToastPlacement</code></p>
+<ul>
+<li><code>&#39;top-start&#39; | &#39;top-center&#39; | &#39;top-end&#39; | &#39;bottom-start&#39; | &#39;bottom-center&#39; | &#39;bottom-end&#39;</code></li>
+</ul>
+<p><code>ToastCreateOptions</code> (for direct native API usage)</p>
+<ul>
+<li><code>variant?: &#39;brand&#39; | &#39;success&#39; | &#39;warning&#39; | &#39;danger&#39; | &#39;neutral&#39;</code></li>
+<li><code>size?: &#39;small&#39; | &#39;medium&#39; | &#39;large&#39;</code></li>
+<li><code>duration?: number</code></li>
+<li><code>icon?: string</code></li>
+</ul>
+<h3>Providers</h3>
+<p><code>provideWaToasts(config?: ToastConfig): Provider[]</code></p>
+<ul>
+<li>Returns providers to configure defaults application-wide.</li>
+</ul>
+
       </section>
 
       <section>
         <h2>Styling</h2>
-        
+        <p>Toasts use the official <code>&lt;wa-toast&gt;</code> and <code>&lt;wa-toast-item&gt;</code> web components and inherit all built-in design tokens.</p>
+<p>CSS Custom Properties for <code>&lt;wa-toast&gt;</code></p>
+<ul>
+<li><code>--gap</code>: The gap between stacked toast items (default <code>var(--wa-space-s)</code>)</li>
+<li><code>--width</code>: The width of the toast stack (default <code>28rem</code>)</li>
+</ul>
+<p>CSS Custom Properties for <code>&lt;wa-toast-item&gt;</code></p>
+<ul>
+<li><code>--accent-width</code>: The width of the accent line (default <code>4px</code>)</li>
+<li><code>--show-duration</code>: The animation duration when showing (default <code>200ms</code>)</li>
+<li><code>--hide-duration</code>: The animation duration when hiding (default <code>200ms</code>)</li>
+</ul>
+<p>CSS Parts for <code>&lt;wa-toast&gt;</code></p>
+<ul>
+<li><code>stack</code>: The container that holds the toast items.</li>
+</ul>
+<p>CSS Parts for <code>&lt;wa-toast-item&gt;</code></p>
+<ul>
+<li><code>toast-item</code>: The toast item&#39;s main container.</li>
+<li><code>accent</code>: The colored accent line on the start side.</li>
+<li><code>icon</code>: The icon container.</li>
+<li><code>content</code>: The message content container.</li>
+<li><code>close-button</code>: The close button element.</li>
+<li><code>progress-ring</code>: The progress ring component.</li>
+</ul>
+<p>Example overrides</p>
+<pre><code class="language-css">/* Increase spacing between toasts */
+wa-toast { --gap: 16px; }
+
+/* Widen the toast stack */
+wa-toast { --width: 32rem; }
+
+/* Customize accent line width */
+wa-toast-item { --accent-width: 6px; }
+
+/* Adjust animation speed */
+wa-toast-item { --show-duration: 300ms; --hide-duration: 150ms; }
+</code></pre>
+
       </section>
-    
+
             </main>
 
             <footer>
